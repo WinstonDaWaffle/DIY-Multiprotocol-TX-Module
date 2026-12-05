@@ -45,9 +45,9 @@ static void __attribute__((unused)) E129_build_data_packet()
 
 		//Flags
 		packet[ 2] = 0xF7;								// E129 High rate 0xF7, low 0xF4
-		if(sub_protocol == E129_C186)
+				if(sub_protocol == E129_C186)
 		{
-			packet[ 2] = 0xFA;							// High rate 0xFA, medium 0xF7, low 0xF4			// CH13 3-pos rate switch: low 0xF4, medium 0xF7, high 0xFA
+			packet[ 2] = 0xFA;							// CH13 3-pos rate switch: low 0xF4, medium 0xF7, high 0xFA
 			if(Channel_data[CH13] < CHANNEL_MIN_COMMAND)
 				packet[ 2] = 0xF4;						// Low rate
 			else if(Channel_data[CH13] > CHANNEL_MAX_COMMAND)
@@ -60,7 +60,8 @@ static void __attribute__((unused)) E129_build_data_packet()
 			packet[16] = bit_reverse(rx_tx_addr[1]);
 		}
 		packet[ 3] = GET_FLAG(CH10_SW, 0x40)			// C159: loop flight 0x40
-				   | GET_FLAG(CH11_SW, 0x08);			// C129V2: flip		if(sub_protocol == E129_C186)
+				   | GET_FLAG(CH11_SW, 0x08);			// C129V2: flip
+		if(sub_protocol == E129_C186)
 			packet[ 3] |= GET_FLAG(CH14_SW, 0x20)		// THR trim up press
 					    | GET_FLAG(CH15_SW, 0x10);		// THR trim down press
 		//Other flags seen in packet[3]
